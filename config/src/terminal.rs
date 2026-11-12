@@ -86,6 +86,10 @@ impl wezterm_term::TerminalConfiguration for TermConfig {
         self.configuration().enable_checksum_rectangular_area
     }
 
+    fn prefer_icon_title(&self) -> bool {
+        self.configuration().prefer_icon_title
+    }
+
     fn enable_kitty_keyboard(&self) -> bool {
         self.configuration().enable_kitty_keyboard
     }

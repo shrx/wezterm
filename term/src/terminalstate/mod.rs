@@ -636,10 +636,15 @@ impl TerminalState {
     /// active tab with some decoration about the number of tabs.
     /// Shell toolkits such as oh-my-zsh prefer OSC 1 titles for
     /// abbreviated information.
-    /// What we do here is prefer to return the OSC 1 icon title
-    /// if it is set, otherwise return the OSC 2 window title.
+    /// What we do here by default is prefer to return the OSC 1 icon
+    /// title if it is set, otherwise return the OSC 2 window title.
+    /// When the prefer_icon_title config is false, the OSC 2 window
+    /// title is always returned.
     pub fn get_title(&self) -> &str {
-        self.icon_title.as_ref().unwrap_or(&self.title)
+        match &self.icon_title {
+            Some(icon_title) if self.config.prefer_icon_title() => icon_title,
+            _ => &self.title,
+        }
     }
 
     pub fn get_progress(&self) -> Progress {

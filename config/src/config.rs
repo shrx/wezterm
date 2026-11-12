@@ -272,6 +272,11 @@ pub struct Config {
     #[dynamic(default)]
     pub enable_checksum_rectangular_area: bool,
 
+    /// Whether the pane title prefers the OSC 1 icon title, if one
+    /// has been set, over the OSC 2 window title.
+    #[dynamic(default = "default_true")]
+    pub prefer_icon_title: bool,
+
     /// Specifies the width of a new window, expressed in character cells
     #[dynamic(default = "default_initial_cols", validate = "validate_row_or_col")]
     pub initial_cols: u16,

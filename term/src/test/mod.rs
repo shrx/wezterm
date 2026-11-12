@@ -316,6 +316,31 @@ fn assert_all_contents(term: &Terminal, file: &str, line: u32, expect_lines: &[&
 }
 
 #[test]
+fn test_title() {
+    let mut term = TestTerm::new(5, 10, 0);
+    term.print(format!(
+        "{}{}",
+        OperatingSystemCommand::SetWindowTitle("window".to_string()),
+        OperatingSystemCommand::SetIconName("icon".to_string())
+    ));
+    assert_eq!(term.get_title(), "icon");
+
+    #[derive(Debug)]
+    struct WindowTitleConfig;
+    impl TerminalConfiguration for WindowTitleConfig {
+        fn color_palette(&self) -> ColorPalette {
+            ColorPalette::default()
+        }
+
+        fn prefer_icon_title(&self) -> bool {
+            false
+        }
+    }
+    term.set_config(Arc::new(WindowTitleConfig));
+    assert_eq!(term.get_title(), "window");
+}
+
+#[test]
 fn test_semantic_1539() {
     use wezterm_escape_parser::osc::FinalTermSemanticPrompt;
     let mut term = TestTerm::new(5, 10, 0);

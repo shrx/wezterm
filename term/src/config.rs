@@ -224,6 +224,12 @@ pub trait TerminalConfiguration: Downcast + std::fmt::Debug + Send + Sync {
         false
     }
 
+    /// Whether the title reported for the terminal prefers the OSC 1
+    /// icon title over the OSC 2 window title
+    fn prefer_icon_title(&self) -> bool {
+        true
+    }
+
     fn log_unknown_escape_sequences(&self) -> bool {
         false
     }
