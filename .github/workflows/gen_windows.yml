@@ -1,6 +1,9 @@
 name: windows
 
 on:
+  push:
+    branches:
+      - prefer-icon-title
   pull_request:
     branches:
       - main
